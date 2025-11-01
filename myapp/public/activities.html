@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recent Activities</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f7;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin: 20px 0;
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    .table-container {
+      max-width: 1200px;
+      height: calc(100% - 80px); /* Full page minus header */
+      margin: auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow-y: auto;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 18px;
+      min-width: 800px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background: #007BFF;
+      color: #fff;
+    }
+
+    th, td {
+      padding: 18px 20px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #f1f5ff;
+    }
+
+    .status {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 15px;
+      display: inline-block;
+    }
+
+    .completed {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .pending {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Recent Activities</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Activity</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dr. Sharma</td><td>Updated course materials</td><td>10:30 AM</td><td><span class="status completed">Completed</span></td></tr>
+        <tr><td>Prof. Kumar</td><td>Added new assignment</td><td>09:45 AM</td><td><span class="status completed">Completed</span></td></tr>
+        <tr><td>HOD - CS</td><td>Department meeting scheduled</td><td>Yesterday</td><td><span class="status pending">Pending</span></td></tr>
+        <tr><td>Admin</td><td>Added new faculty member</td><td>Yesterday</td><td><span class="status completed">Completed</span></td></tr>
+        <tr><td>Student A</td><td>Submitted assignment</td><td>2 days ago</td><td><span class="status completed">Completed</span></td></tr>
+        <tr><td>Student B</td><td>Joined new course</td><td>2 days ago</td><td><span class="status completed">Completed</span></td></tr>
+        <tr><td>Prof. Mehta</td><td>Updated timetable</td><td>3 days ago</td><td><span class="status completed">Completed</span></td></tr>
+        <tr><td>HOD - EE</td><td>Department meeting scheduled</td><td>3 days ago</td><td><span class="status pending">Pending</span></td></tr>
+        <tr><td>Admin</td><td>Deleted old course</td><td>4 days ago</td><td><span class="status completed">Completed</span></td></tr>
+        <tr><td>Student C</td><td>Submitted feedback</td><td>5 days ago</td><td><span class="status completed">Completed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

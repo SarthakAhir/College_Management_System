@@ -1,0 +1,14 @@
+# Normalize text files to avoid line-ending warnings across platforms
+* text=auto
+
+# Mark binary files so Git will not try to normalize them
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+
+# If node_modules are accidentally tracked, do not treat them as text
+node_modules/** -text
+myapp/node_modules/** -text

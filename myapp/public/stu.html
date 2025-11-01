@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Students — EduAdmin</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#fff; --muted:#666; --primary:#4a6fdc;
+    }
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#222}
+    .container{max-width:960px;margin:36px auto;padding:20px}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(18,24,40,0.06)}
+    .controls{display:flex;gap:8px;align-items:center}
+    input[type=text]{padding:8px 10px;border-radius:8px;border:1px solid #ddd;min-width:220px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #eee}
+    th{font-weight:600;color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+    .back{display:inline-block;padding:8px 12px;border-radius:8px;background:transparent;color:var(--primary);border:1px solid rgba(74,111,220,0.15);text-decoration:none}
+    @media (max-width:600px){.header{flex-direction:column;align-items:flex-start;gap:10px}table td{font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Students</h1>
+      <div class="controls">
+        <input id="search" type="text" placeholder="Search by name or roll no..." />
+        <a class="back" href="/myapp/public/index.html">Back</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="small">Showing <span id="count">5</span> students</div>
+
+      <table id="studentsTable" aria-label="Students table">
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Phone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ST001</td>
+            <td>Aman Kumar</td>
+            <td>B.Tech - CSE</td>
+            <td>9876543210</td>
+          </tr>
+          <tr>
+            <td>ST002</td>
+            <td>Riya Sharma</td>
+            <td>B.Sc - Maths</td>
+            <td>9123456780</td>
+          </tr>
+          <tr>
+            <td>ST003</td>
+            <td>Vikram Singh</td>
+            <td>B.Com</td>
+            <td>9988776655</td>
+          </tr>
+          <tr>
+            <td>ST004</td>
+            <td>Neha Patel</td>
+            <td>B.Tech - ECE</td>
+            <td>9012345678</td>
+          </tr>
+          <tr>
+            <td>ST005</td>
+            <td>Rahul Verma</td>
+            <td>MBA</td>
+            <td>9001122334</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const search = document.getElementById('search');
+    const table = document.getElementById('studentsTable');
+    const tbody = table.querySelector('tbody');
+    const count = document.getElementById('count');
+
+    function updateCount(){
+      count.textContent = tbody.querySelectorAll('tr:not([hidden])').length;
+    }
+
+    search.addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      const rows = tbody.querySelectorAll('tr');
+      rows.forEach(r => {
+        const cells = Array.from(r.querySelectorAll('td')).map(td=>td.textContent.toLowerCase());
+        const match = cells.some(c => c.includes(q));
+        r.hidden = q && !match;
+      });
+      updateCount();
+    });
+
+    // initial count
+    updateCount();
+  </script>
+</body>
+</html>
